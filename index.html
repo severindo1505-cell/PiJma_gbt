@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pijma - Trí tuệ bài học</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            pijma: {
+              royal: '#2563EB',
+              sky: '#0EA5E9',
+              deep: '#1E3A8A',
+              ink: '#0F172A',
+              ice: '#EBF4FF',
+              soft: '#DBEAFE',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --clay-bg: rgba(255, 255, 255, 0.92);
+      --clay-ice: #EBF4FF;
+      --clay-shadow: 12px 16px 32px rgba(37, 99, 235, 0.13), -8px -8px 20px rgba(255, 255, 255, 0.95), inset 4px 4px 10px rgba(255, 255, 255, 0.95), inset -4px -5px 12px rgba(147, 197, 253, 0.35);
+      --clay-shadow-hover: 16px 22px 40px rgba(37, 99, 235, 0.2), -10px -10px 24px rgba(255, 255, 255, 1), inset 5px 5px 12px rgba(255, 255, 255, 1), inset -5px -6px 14px rgba(96, 165, 250, 0.38);
+      --clay-btn-blue: 0 12px 24px -6px rgba(37, 99, 235, 0.45), inset 3px 3px 8px rgba(255, 255, 255, 0.4), inset -3px -4px 8px rgba(30, 58, 138, 0.35);
+      --clay-inset: inset 4px 4px 10px rgba(147, 197, 253, 0.35), inset -4px -4px 10px rgba(255, 255, 255, 0.95);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0F172A;
+      background: linear-gradient(145deg, #EBF4FF 0%, #F5F9FF 48%, #DBEAFE 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient floating blobs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: 0.65;
+      animation: floatBlob 18s ease-in-out infinite alternate;
+    }
+    .blob-1 {
+      width: 44vw; height: 44vw; max-width: 560px; max-height: 560px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.25) 0%, rgba(56, 189, 248, 0.08) 70%);
+      top: -120px; left: -80px;
+    }
+    .blob-2 {
+      width: 40vw; height: 40vw; max-width: 500px; max-height: 500px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(219, 234, 254, 0.1) 70%);
+      bottom: -100px; right: -60px;
+      animation-delay: -6s; animation-duration: 22s;
+    }
+    .blob-3 {
+      width: 30vw; height: 30vw; max-width: 380px; max-height: 380px;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.2) 0%, rgba(255, 255, 255, 0) 70%);
+      top: 42%; left: 46%;
+      animation-delay: -11s; animation-duration: 25s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, -22px) scale(1.06); }
+      100% { transform: translate(-18px, 24px) scale(0.96); }
+    }
+
+    body.no-anim .blob,
+    body.no-anim .animate-fade-slide,
+    body.no-anim .shimmer,
+    body.no-anim .progress-ring-circle,
+    body.no-anim .bar-fill,
+    body.no-anim .confetti-piece {
+      animation: none !important;
+      transition: none !important;
+    }
+    body.no-anim .glass-card-hover:hover { transform: none !important; }
+
+    /* Claymorphism core classes (maintaining glass-panel / glass-card names for seamless compatibility) */
+    .glass-panel {
+      background: var(--clay-bg);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--clay-shadow);
+    }
+
+    .glass-card {
+      background: var(--clay-bg);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: var(--clay-shadow);
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: var(--clay-shadow-hover);
+    }
+
+    .clay-pill {
+      box-shadow: 6px 8px 18px rgba(37, 99, 235, 0.1), -4px -4px 12px rgba(255, 255, 255, 0.95), inset 2px 2px 6px rgba(255, 255, 255, 0.9), inset -2px -3px 6px rgba(147, 197, 253, 0.28);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+    .clay-pill:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+    .clay-pill:active {
+      transform: scale(0.96);
+    }
+
+    .clay-inset {
+      background: #F0F6FF;
+      box-shadow: var(--clay-inset);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    /* Confetti burst */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 4px;
+      z-index: 100;
+      pointer-events: none;
+      animation: confettiFall 1.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(540deg) scale(0.4); opacity: 0; }
+    }
+
+    /* Page transition */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-fade-slide {
+      animation: fadeSlideIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Active nav pill - Clay style */
+    .nav-btn {
+      position: relative;
+      transition: color 0.2s ease, background 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+    .nav-btn.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
+      box-shadow: var(--clay-btn-blue);
+    }
+    .nav-btn:not(.active):hover {
+      background: #F0F6FF;
+      color: #1E3A8A;
+      transform: translateX(3px);
+      box-shadow: 4px 6px 14px rgba(37, 99, 235, 0.08), inset 2px 2px 5px rgba(255,255,255,0.9);
+    }
+
+    /* Shimmer loading effect */
+    .shimmer {
+      background: linear-gradient(90deg, rgba(219,234,254,0.45) 25%, rgba(255,255,255,0.95) 50%, rgba(219,234,254,0.45) 75%);
+      background-size: 200% 100%;
+      animation: shimmerMove 1.4s infinite linear;
+    }
+    @keyframes shimmerMove {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(37, 99, 235, 0.22);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(37, 99, 235, 0.4);
+    }
+
+    /* Markdown output styling */
+    .solution-content h1, .solution-content h2, .solution-content h3 {
+      color: #1E3A8A;
+      font-weight: 700;
+      margin-top: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+    .solution-content h3 { font-size: 1.02rem; }
+    .solution-content p { margin-bottom: 0.55rem; line-height: 1.65; }
+    .solution-content ul, .solution-content ol {
+      margin-left: 1.25rem;
+      margin-bottom: 0.65rem;
+      list-style-type: disc;
+    }
+    .solution-content ol { list-style-type: decimal; }
+    .solution-content li { margin-bottom: 0.3rem; line-height: 1.6; }
+    .solution-content strong { color: #0F172A; font-weight: 700; }
+    .solution-content code {
+      background: rgba(37, 99, 235, 0.1);
+      color: #1E3A8A;
+      padding: 0.12rem 0.38rem;
+      border-radius: 0.4rem;
+      font-size: 0.92em;
+      font-weight: 600;
+    }
+    .solution-content pre {
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 0.9rem 1rem;
+      border-radius: 0.9rem;
+      overflow-x: auto;
+      margin: 0.6rem 0;
+      font-size: 0.88em;
+    }
+    .solution-content blockquote {
+      border-left: 3px solid #2563EB;
+      background: rgba(219, 234, 254, 0.45);
+      padding: 0.55rem 0.9rem;
+      border-radius: 0 0.75rem 0.75rem 0;
+      margin: 0.6rem 0;
+    }
+    .text-size-sm .solution-content { font-size: 0.875rem; }
+    .text-size-md .solution-content { font-size: 0.96rem; }
+    .text-size-lg .solution-content { font-size: 1.08rem; }
+
+    /* Bar chart animation */
+    .bar-fill {
+      transition: height 0.75s cubic-bezier(0.22, 1, 0.36, 1), width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Progress ring animation */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-200 selection:text-blue-900">
+  <!-- Ambient Background Blobs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="relative z-10 flex min-h-screen w-full max-w-[1600px] mx-auto p-3 sm:p-4 lg:p-5 gap-4 lg:gap-5">
+    
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/25 backdrop-blur-sm z-40 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Left Floating Glass Sidebar -->
+    <aside id="sidebar" class="glass-panel fixed lg:sticky top-3 lg:top-5 left-3 lg:left-0 h-[calc(100vh-1.5rem)] lg:h-[calc(100vh-2.5rem)] w-72 rounded-3xl p-4 flex flex-col justify-between z-50 transition-transform duration-300 -translate-x-[120%] lg:translate-x-0 shrink-0">
+      <div class="flex flex-col gap-4 overflow-y-auto pr-0.5">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between px-1.5 pt-1">
+          <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-sky-500 flex items-center justify-center shadow-lg shadow-blue-500/30 text-white shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z" fill="rgba(255,255,255,0.22)"/>
+                <path d="M12 6v10M8 12l4 4 4-4"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-lg font-extrabold tracking-tight text-slate-900 leading-none">Pijma</div>
+              <div class="text-xs font-medium text-blue-600 mt-1">Trí tuệ bài học</div>
+            </div>
+          </div>
+          <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 rounded-xl hover:bg-white/60 text-slate-600" aria-label="Đóng menu">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Quick Search -->
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="sidebarSearch"
+            type="text"
+            placeholder="Tìm bài tập, lịch sử..."
+            onkeydown="handleSidebarSearch(event)"
+            class="w-full pl-10 pr-3.5 py-2.5 rounded-2xl bg-white/65 border border-white/80 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:bg-white/90 transition"
+          />
+        </div>
+
+        <!-- Main Navigation -->
+        <div>
+          <div class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Danh mục học tập</div>
+          <nav class="flex flex-col gap-1.5" id="mainNav">
+            <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn active flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+              <span>Tổng quan</span>
+            </button>
+            <button data-tab="photo" onclick="switchTab('photo')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+              <i data-lucide="camera" class="w-4 h-4 shrink-0"></i>
+              <span>Chụp & Giải bài</span>
+              <span class="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 nav-badge">AI</span>
+            </button>
+            <button data-tab="text" onclick="switchTab('text')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+              <i data-lucide="zap" class="w-4 h-4 shrink-0"></i>
+              <span>Nhập đề nhanh</span>
+            </button>
+            <button data-tab="motivation" onclick="switchTab('motivation')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+              <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
+              <span>Động lực & Tập trung</span>
+              <span class="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">XP</span>
+            </button>
+            <button data-tab="analytics" onclick="switchTab('analytics')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+              <span>Thống kê 7 ngày</span>
+            </button>
+            <button data-tab="history" onclick="switchTab('history')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+              <i data-lucide="history" class="w-4 h-4 shrink-0"></i>
+              <span>Lịch sử bài giải</span>
+              <span id="historyCountBadge" class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-600">0</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Mini XP & Level Clay Card in Sidebar -->
+        <div class="clay-inset rounded-2xl p-3.5 flex flex-col gap-2 cursor-pointer" onclick="switchTab('motivation')">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center font-extrabold text-xs shadow-md shadow-orange-400/30" id="sbLevelNum">1</div>
+              <div>
+                <div class="text-xs font-extrabold text-slate-800 leading-none" id="sbLevelTitle">Tân binh Pijma</div>
+                <div class="text-[10px] font-semibold text-blue-600 mt-0.5" id="sbXpText">0 / 100 XP</div>
+              </div>
+            </div>
+            <span id="sbRankPill" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">Đồng</span>
+          </div>
+          <div class="h-2.5 w-full bg-white rounded-full overflow-hidden p-0.5 shadow-inner">
+            <div id="sbXpBar" class="bar-fill h-full rounded-full bg-gradient-to-r from-blue-600 via-sky-400 to-indigo-500" style="width: 4%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Utilities -->
+      <div class="pt-3 border-t border-white/70 flex flex-col gap-1.5">
+        <button id="sidebarAuthBtn" onclick="openAuthModal()" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+          <i data-lucide="user-circle-2" class="w-4 h-4 shrink-0 text-blue-600"></i>
+          <span id="sidebarAuthLabel" class="truncate">Đăng nhập / Lưu Rank</span>
+        </button>
+        <button data-tab="settings" onclick="switchTab('settings')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+          <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+          <span>Cài đặt</span>
+        </button>
+        <button onclick="openAboutModal()" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+          <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
+          <span>Thông tin ứng dụng</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 flex flex-col gap-4 pb-20 lg:pb-6">
+      <!-- Top Mobile / Desktop Header Bar -->
+      <header class="glass-panel rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-white/70 hover:bg-white text-slate-700 shadow-sm shrink-0" aria-label="Mở menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 id="pageTitle" class="text-base sm:text-lg font-bold text-slate-900 truncate">Tổng quan học tập</h1>
+            <p id="pageSubtitle" class="text-xs text-slate-500 truncate hidden sm:block">Giải thẳng vào vấn đề, chuẩn xác và dễ hiểu</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="switchTab('motivation')" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200/70 text-xs font-bold text-amber-700 clay-pill">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+            <span id="hdrXpBadge">Đồng • Lv.1 • 0 XP</span>
+          </button>
+          <button onclick="openAuthModal()" id="hdrAuthBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 border border-white text-xs font-bold text-slate-700 clay-pill">
+            <i data-lucide="user" class="w-3.5 h-3.5 text-blue-600"></i>
+            <span id="hdrAuthLabel" class="hidden sm:inline">Đăng nhập</span>
+          </button>
+          <button onclick="switchTab('photo')" class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-blue-600 to-sky-400 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-500/30 active:scale-[0.97] transition">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Chụp bài ngay</span>
+            <span class="sm:hidden">Chụp</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Tab 1: Dashboard (Tổng quan) -->
+      <section id="tab-dashboard" class="tab-section flex flex-col gap-4 animate-fade-slide">
+        <!-- Daily Motivation Quote Bar -->
+        <div class="glass-card px-5 py-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-400 text-white flex items-center justify-center shrink-0 shadow-md shadow-orange-400/25">
+              <i data-lucide="quote" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-blue-600">Động lực mỗi ngày</div>
+              <p id="dailyQuoteText" class="text-xs sm:text-sm font-semibold text-slate-800 truncate sm:whitespace-normal">“Mỗi bài tập bạn giải hôm nay là một bậc thang đưa bạn đến phiên bản giỏi hơn ngày mai.”</p>
+            </div>
+          </div>
+          <button
